@@ -33,14 +33,13 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.14.0"
           enable-cache: false
       - name: Python 3.15
-        run: uv python install 3.15.0
+        run: uv python install
       - name: build each package from its hash-checked sdist (its dependencies are not built here)
         run: |
           set -euo pipefail
-          uv venv -p 3.15.0 .build
+          uv venv .build
           uv pip install -p .build/bin/python pip
           # --no-binary names only the three packages, so their build backends come as wheels.
           .build/bin/python -m pip wheel --no-deps --require-hashes \
@@ -57,7 +56,7 @@ jobs:
       - name: smoke test under 3.15
         run: |
           set -euo pipefail
-          uv venv -p 3.15.0 .t
+          uv venv .t
           uv pip install -p .t/bin/python --no-index --find-links wheelhouse duckdb pyyaml
           .t/bin/python -c "import duckdb, yaml, sys; print(sys.version); print(duckdb.sql('select 42').fetchall())"
       - name: publish
