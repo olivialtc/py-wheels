@@ -1,5 +1,5 @@
 # Lint config only: py-wheels is not a Python package. Mirrors the sibling repos (ruff, typos,
-# rumdl; lint-1112/P1-12). Pins: ruff 0.17.3, typos-cli 1.51.1, rumdl 0.2.79 (same as LTC).
+# rumdl; lint-1112/P1-12). Versions: config/tools.json.
 [tool.ruff]
 line-length = 110
 # The build and smoke-test steps run Python 3.15 (build.yml).
@@ -21,3 +21,7 @@ select = [
 ]
 pydocstyle.convention = "google"
 mccabe.max-complexity = 7
+
+# config/tools.json's uv; setup-uv and uv both read it here.
+[tool.uv]
+required-version = "==0.14.0"

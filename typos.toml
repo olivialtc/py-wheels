@@ -1,4 +1,4 @@
-# typos, pinned at typos-cli 1.51.1 (same pin as LTC). Fix a misspelling at the source; add a
+# typos, at the version config/tools.json lists. Fix a misspelling at the source; add a
 # word below only for a real noun or acronym, with a comment.
 [files]
 extend-exclude = [
