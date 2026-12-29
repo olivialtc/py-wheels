@@ -21,17 +21,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: the build's recorded hashes
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
         run: |
-          gh release download "${{ inputs.tag }}" -p 'SHA256SUMS-*.txt' -D sums
-          gh release download "${{ inputs.tag }}" -p '*.whl' -D wheels
+          gh release download "$TAG" -p 'SHA256SUMS-*.txt' -D sums
+          gh release download "$TAG" -p '*.whl' -D wheels
       - name: write site/<tag>/index.html and site/<tag>/files/ (hash-checked copies)
-        run: python3 scripts/make_index.py "${{ inputs.tag }}" sums wheels
-      - uses: actions/upload-pages-artifact@v5
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python3 scripts/make_index.py "$TAG" sums wheels
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
