@@ -22,7 +22,7 @@
       "why": "spelling"
     },
     "rumdl": {
-      "version": "0.2.79",
+      "version": "0.4.4",
       "kind": "pypi",
       "why": "markdown lint"
     }

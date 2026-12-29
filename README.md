@@ -33,3 +33,8 @@ runner (rebuilding a published platform changes its hashes and breaks the repos'
 `index.yml`, then re-lock each repo. Retire a package once PyPI ships a cp315 wheel for the version the
 repos lock (markupsafe was retired 2026-10-16: 3.0.4 ships its own cp315 wheels on PyPI; its 3.0.3 builds stay in the
 release but are no longer indexed).
+
+## GitHub access
+
+What GitHub allows from each kind of Claude session is in the ops register: from the claude-projects-ops
+checkout, `.venv/bin/python ops/capabilities.py query github`.
