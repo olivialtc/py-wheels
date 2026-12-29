@@ -25,6 +25,16 @@
       "version": "0.4.4",
       "kind": "pypi",
       "why": "markdown lint"
+    },
+    "zizmor": {
+      "version": "1.33.1",
+      "kind": "pypi",
+      "why": "workflow audit"
+    },
+    "actionlint": {
+      "version": "1.7.12",
+      "kind": "pypi",
+      "why": "workflow lint"
     }
   }
 }

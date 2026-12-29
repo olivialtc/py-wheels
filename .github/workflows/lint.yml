@@ -1,4 +1,4 @@
-# Baseline lint (lint-1112/P1-12): ruff, typos, rumdl, at the versions config/tools.json lists.
+# Baseline lint (lint-1112/P1-12): ruff, typos, rumdl, zizmor, actionlint, at the versions config/tools.json lists.
 # A separate file, not a job in build.yml/index.yml: those are workflow_dispatch-only release
 # jobs with write permissions, and this must run on every PR without touching them.
 name: lint
@@ -16,8 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
       - name: ruff check
@@ -28,5 +30,9 @@ jobs:
         run: uvx --from "typos==$(python3 scripts/tool_list_core.py --get typos)" typos
       - name: rumdl check
         run: uvx "rumdl@$(python3 scripts/tool_list_core.py --get rumdl)" check .
+      - name: zizmor (workflow security)
+        run: uvx "zizmor@$(python3 scripts/tool_list_core.py --get zizmor)" --offline .github
+      - name: actionlint (workflow syntax, with the runner's shellcheck)
+        run: uvx --from "actionlint-py==$(python3 scripts/tool_list_core.py --get actionlint).*" actionlint
       - name: tool versions are typed only in config/tools.json
         run: uv run --no-project python scripts/tool_list_core.py
