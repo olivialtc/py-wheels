@@ -1,3 +1,7 @@
 site/
 __pycache__/
 *.pyc
+# uv builds these when it installs the folder; py-wheels is not a package.
+*.egg-info/
+.venv/
+.logs/
